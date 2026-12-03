@@ -15,17 +15,18 @@ MONTHS_AZ = [
 ]
 st.set_page_config(page_title="Sığorta ödənişlərinin hesablanması", layout="wide")
 
-# Community Cloud can render Fork as an icon-only or a labeled button.
+# Hide the Community Cloud editor shortcut in the app toolbar.
 st.html(
     """
     <style>
-    [data-testid="stToolbarActionButton"]:has(button[aria-label="Fork" i]),
-    [data-testid="stToolbarActionButton"]:has([data-testid="stToolbarActionButtonLabel"]):has(
-        + [data-testid="stToolbarActionButton"] button[aria-label="source" i]) { display: none; }
+    .stToolbarActionButton:has(button:is([aria-label*="edit" i], [aria-label*="codespace" i])),
+    .stToolbarActionButton:has(+ .stToolbarActionButton button[aria-label="source" i])
+        :is(button:not([aria-label="Fork" i])):not(:has([data-testid="stToolbarActionButtonLabel"])) {
+        display: none;
+    }
     </style>
     """
 )
-
 
 
 @st.cache_resource
