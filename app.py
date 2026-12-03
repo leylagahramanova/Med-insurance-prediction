@@ -15,6 +15,18 @@ MONTHS_AZ = [
 ]
 st.set_page_config(page_title="Sığorta ödənişlərinin hesablanması", layout="wide")
 
+# Community Cloud can render Fork as an icon-only or a labeled button.
+st.html(
+    """
+    <style>
+    [data-testid="stToolbarActionButton"]:has(button[aria-label="Fork" i]),
+    [data-testid="stToolbarActionButton"]:has([data-testid="stToolbarActionButtonLabel"]):has(
+        + [data-testid="stToolbarActionButton"] button[aria-label="source" i]) { display: none; }
+    </style>
+    """
+)
+
+
 
 @st.cache_resource
 def load_artifacts(version):
